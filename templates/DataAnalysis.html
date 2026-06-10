@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบบันทึกยอดขายแม่ค้า</title>
+    <style>
+        body {
+            background-color: #e3dcd1;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 40px;
+            color: #2c2c2c;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border: 3px solid #333;
+            box-shadow: 6px 6px 0px rgba(0,0,0,0.1);
+        }
+        h2 {
+            border-bottom: 2px solid #333;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 2px solid #333;
+        }
+        button {
+            background-color: #333;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #555;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+        th, td {
+            border: 2px solid #333;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .total-box {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: right;
+            border-top: 3px double #333;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>บันทึกยอดรายวัน</h2>
+    
+    <form action="/add_sale" method="POST">
+        <div class="form-group">
+            <label>รายการสินค้าที่ขายได้:</label>
+            <input type="text" name="product_name" required placeholder="เช่น เสื้อยืด,ควยปลอม,จิ๋มกระป๋อง อะไรงี้">
+        </div>
+        <div class="form-group">
+            <label>ราคาขาย (บาท):</label>
+            <input type="number" name="product_price" required min="0" placeholder="พิมพ์แค่ตัวเลข">
+        </div>
+        <button type="submit">บันทึกรายการ</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>สินค้า</th>
+                <th>ราคา (บาท)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in sales_list %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.price }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="2" style="text-align: center; color: #888;">ยังไม่มีการบันทึกยอดของวันนี้</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total-box">
+        ยอดรวมสุทธิวันนี้: {{ total_amount }} บาท
+    </div>
+</div>
+
+</body>
+</html>
